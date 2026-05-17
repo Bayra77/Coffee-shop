@@ -1,0 +1,2150 @@
+<!doctype html>
+<html lang="mn" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nadaa Coffee — Шилдэг кофе</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              coffee: {
+                50: "#faf6f1",
+                100: "#f0e6d6",
+                200: "#e0cba8",
+                300: "#d4ad7a",
+                400: "#c89556",
+                500: "#b07a3a",
+                600: "#946028",
+                700: "#7a4d22",
+                800: "#5e3a1e",
+                900: "#3d2314",
+                950: "#1a0e07",
+              },
+              cream: "#faf6f1",
+              warm: {
+                50: "#fffbeb",
+                100: "#fef3c7",
+                200: "#fde68a",
+                300: "#fcd34d",
+                400: "#fbbf24",
+                500: "#f59e0b",
+              },
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              body: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #1a0e07;
+        color: #faf6f1;
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a0e07;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #7a4d22;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #946028;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+      @keyframes steam {
+        0% {
+          opacity: 0;
+          transform: translateY(0) scaleX(1);
+        }
+        15% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.6;
+          transform: translateY(-40px) scaleX(1.4);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-80px) scaleX(1.8);
+        }
+      }
+      @keyframes grain {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        10% {
+          transform: translate(-5%, -10%);
+        }
+        20% {
+          transform: translate(-15%, 5%);
+        }
+        30% {
+          transform: translate(7%, -25%);
+        }
+        40% {
+          transform: translate(-5%, 25%);
+        }
+        50% {
+          transform: translate(-15%, 10%);
+        }
+        60% {
+          transform: translate(15%, 0%);
+        }
+        70% {
+          transform: translate(0%, 15%);
+        }
+        80% {
+          transform: translate(3%, 35%);
+        }
+        90% {
+          transform: translate(-10%, 10%);
+        }
+      }
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes spin-slow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .animate-fade-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+      }
+      .animate-fade-left {
+        animation: fadeInLeft 0.8s ease-out forwards;
+        opacity: 0;
+      }
+      .animate-fade-right {
+        animation: fadeInRight 0.8s ease-out forwards;
+        opacity: 0;
+      }
+      .animate-scale-in {
+        animation: scaleIn 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      .animate-marquee {
+        animation: marquee 30s linear infinite;
+      }
+      .animate-spin-slow {
+        animation: spin-slow 20s linear infinite;
+      }
+
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      .delay-300 {
+        animation-delay: 0.3s;
+      }
+      .delay-400 {
+        animation-delay: 0.4s;
+      }
+      .delay-500 {
+        animation-delay: 0.5s;
+      }
+      .delay-600 {
+        animation-delay: 0.6s;
+      }
+      .delay-700 {
+        animation-delay: 0.7s;
+      }
+      .delay-800 {
+        animation-delay: 0.8s;
+      }
+
+      .grain::before {
+        content: "";
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        animation: grain 8s steps(10) infinite;
+        pointer-events: none;
+        z-index: 100;
+        opacity: 0.3;
+      }
+
+      .glass {
+        background: rgba(26, 14, 7, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(200, 149, 86, 0.15);
+      }
+      .glass-light {
+        background: rgba(250, 246, 241, 0.05);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(200, 149, 86, 0.1);
+      }
+
+      .menu-card {
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .menu-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 60px rgba(176, 122, 58, 0.15);
+      }
+      .menu-card:hover .menu-img {
+        transform: scale(1.08);
+      }
+      .menu-card:hover .menu-overlay {
+        opacity: 1;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #c89556, #946028);
+        color: #faf6f1;
+        padding: 14px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border: none;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.15),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(200, 149, 86, 0.3);
+      }
+
+      .btn-outline {
+        border: 1.5px solid rgba(200, 149, 86, 0.5);
+        color: #c89556;
+        padding: 14px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease;
+        background: transparent;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-outline:hover {
+        background: rgba(200, 149, 86, 0.1);
+        border-color: #c89556;
+        transform: translateY(-2px);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .nav-scrolled {
+        background: rgba(26, 14, 7, 0.9) !important;
+        backdrop-filter: blur(20px) !important;
+        border-bottom: 1px solid rgba(200, 149, 86, 0.1) !important;
+      }
+
+      .filter-btn {
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 1.5px solid rgba(200, 149, 86, 0.2);
+        background: transparent;
+        color: rgba(250, 246, 241, 0.5);
+        font-family: "Inter", sans-serif;
+      }
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: linear-gradient(135deg, #c89556, #946028);
+        color: #faf6f1;
+        border-color: #c89556;
+      }
+
+      .testimonial-card {
+        transition: all 0.4s ease;
+      }
+      .testimonial-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(200, 149, 86, 0.3);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 20px;
+        height: 20px;
+        background: #c89556;
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1a0e07;
+        transform: scale(0);
+        transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      }
+      .cart-badge.show {
+        transform: scale(1);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        padding: 16px 24px;
+        border-radius: 12px;
+        z-index: 9999;
+        transform: translateX(120%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .toast.show {
+        transform: translateX(0);
+      }
+
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(26, 14, 7, 0.98);
+        backdrop-filter: blur(20px);
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      .cart-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 420px;
+        max-width: 90vw;
+        height: 100vh;
+        background: rgba(26, 14, 7, 0.98);
+        backdrop-filter: blur(30px);
+        border-left: 1px solid rgba(200, 149, 86, 0.15);
+        z-index: 95;
+        transform: translateX(100%);
+        transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        display: flex;
+        flex-direction: column;
+      }
+      .cart-panel.open {
+        transform: translateX(0);
+      }
+
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 94;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+      .cart-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .section-divider {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, #c89556, transparent);
+      }
+
+      .parallax-bg {
+        will-change: transform;
+      }
+
+      .gallery-item {
+        overflow: hidden;
+        border-radius: 16px;
+        position: relative;
+      }
+      .gallery-item img {
+        transition: transform 0.7s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+      .gallery-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(26, 14, 7, 0.6), transparent);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      .gallery-item:hover::after {
+        opacity: 1;
+      }
+
+      .counter-value {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-overlay {
+        background: linear-gradient(
+          135deg,
+          rgba(26, 14, 7, 0.9) 0%,
+          rgba(26, 14, 7, 0.55) 40%,
+          rgba(26, 14, 7, 0.3) 70%,
+          rgba(26, 14, 7, 0.75) 100%
+        );
+      }
+
+      .input-field {
+        background: rgba(250, 246, 241, 0.05);
+        border: 1.5px solid rgba(200, 149, 86, 0.15);
+        border-radius: 12px;
+        padding: 14px 18px;
+        color: #faf6f1;
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        outline: none;
+        width: 100%;
+      }
+      .input-field:focus {
+        border-color: rgba(200, 149, 86, 0.5);
+        background: rgba(250, 246, 241, 0.08);
+        box-shadow: 0 0 0 3px rgba(200, 149, 86, 0.1);
+      }
+      .input-field::placeholder {
+        color: rgba(250, 246, 241, 0.3);
+      }
+
+      .progress-bar {
+        height: 4px;
+        background: rgba(200, 149, 86, 0.15);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #c89556, #fbbf24);
+        border-radius: 2px;
+        transition: width 0.5s ease;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.8rem !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="grain">
+    <!-- Navigation -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 w-full z-50 transition-all duration-500"
+      style="background: transparent"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3 group">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-br from-coffee-400 to-coffee-600 flex items-center justify-center"
+          >
+            <i data-lucide="coffee" class="w-5 h-5 text-coffee-50"></i>
+          </div>
+          <div>
+            <span
+              class="font-display text-xl font-bold text-cream tracking-wide"
+              >Nadaa</span
+            >
+            <span class="font-display text-xl font-light text-coffee-400 ml-1"
+              >Coffee</span
+            >
+          </div>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#home"
+            class="text-sm font-medium text-cream/70 hover:text-coffee-400 transition-colors tracking-wider uppercase"
+            >Нүүр</a
+          >
+          <a
+            href="#about"
+            class="text-sm font-medium text-cream/70 hover:text-coffee-400 transition-colors tracking-wider uppercase"
+            >Бидний тухай</a
+          >
+          <a
+            href="#menu"
+            class="text-sm font-medium text-cream/70 hover:text-coffee-400 transition-colors tracking-wider uppercase"
+            >Цэс</a
+          >
+          <a
+            href="#gallery"
+            class="text-sm font-medium text-cream/70 hover:text-coffee-400 transition-colors tracking-wider uppercase"
+            >Зураг</a
+          >
+          <a
+            href="#reviews"
+            class="text-sm font-medium text-cream/70 hover:text-coffee-400 transition-colors tracking-wider uppercase"
+            >Сэтгэгдэл</a
+          >
+          <a
+            href="#contact"
+            class="text-sm font-medium text-cream/70 hover:text-coffee-400 transition-colors tracking-wider uppercase"
+            >Холбоо</a
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            id="cartBtn"
+            class="relative p-2 rounded-full hover:bg-coffee-400/10 transition-colors"
+          >
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-cream/80"></i>
+            <span id="cartBadge" class="cart-badge">0</span>
+          </button>
+          <button
+            id="menuToggle"
+            class="md:hidden p-2 rounded-full hover:bg-coffee-400/10 transition-colors"
+          >
+            <i data-lucide="menu" class="w-5 h-5 text-cream/80"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+      <button id="menuClose" class="absolute top-6 right-6 p-2">
+        <i data-lucide="x" class="w-6 h-6 text-cream"></i>
+      </button>
+      <a
+        href="#home"
+        class="mobile-link font-display text-3xl text-cream/80 hover:text-coffee-400 transition-colors"
+        >Нүүр</a
+      >
+      <a
+        href="#about"
+        class="mobile-link font-display text-3xl text-cream/80 hover:text-coffee-400 transition-colors"
+        >Бидний тухай</a
+      >
+      <a
+        href="#menu"
+        class="mobile-link font-display text-3xl text-cream/80 hover:text-coffee-400 transition-colors"
+        >Цэс</a
+      >
+      <a
+        href="#gallery"
+        class="mobile-link font-display text-3xl text-cream/80 hover:text-coffee-400 transition-colors"
+        >Зураг</a
+      >
+      <a
+        href="#reviews"
+        class="mobile-link font-display text-3xl text-cream/80 hover:text-coffee-400 transition-colors"
+        >Сэтгэгдэл</a
+      >
+      <a
+        href="#contact"
+        class="mobile-link font-display text-3xl text-cream/80 hover:text-coffee-400 transition-colors"
+        >Холбоо</a
+      >
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+    <!-- Cart Panel -->
+    <div id="cartPanel" class="cart-panel">
+      <div
+        class="p-6 border-b border-coffee-400/15 flex items-center justify-between"
+      >
+        <h3 class="font-display text-xl font-semibold text-cream">
+          Таны захиалга
+        </h3>
+        <button
+          id="cartClose"
+          class="p-2 hover:bg-coffee-400/10 rounded-full transition-colors"
+        >
+          <i data-lucide="x" class="w-5 h-5 text-cream/70"></i>
+        </button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <div
+          id="emptyCart"
+          class="flex flex-col items-center justify-center h-full text-center"
+        >
+          <div
+            class="w-20 h-20 rounded-full bg-coffee-400/10 flex items-center justify-center mb-4"
+          >
+            <i
+              data-lucide="shopping-bag"
+              class="w-8 h-8 text-coffee-400/40"
+            ></i>
+          </div>
+          <p class="text-cream/40 text-sm">Хоосон байна</p>
+          <p class="text-cream/25 text-xs mt-1">Цэснээс сонгоно уу</p>
+        </div>
+      </div>
+      <div id="cartFooter" class="p-6 border-t border-coffee-400/15 hidden">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-cream/60 text-sm">Нийт дүн</span>
+          <span
+            id="cartTotal"
+            class="font-display text-2xl font-bold text-coffee-400"
+            >₮0</span
+          >
+        </div>
+        <button
+          class="btn-primary w-full text-center"
+          onclick="showToast('Захиалга амжилттай!', 'success')"
+        >
+          Захиалах
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center overflow-hidden"
+    >
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1920&q=80"
+          alt="Coffee Beans"
+          class="w-full h-full object-cover parallax-bg"
+        />
+        <div class="hero-overlay absolute inset-0"></div>
+      </div>
+      <div
+        class="absolute top-20 right-20 w-72 h-72 bg-coffee-400/5 rounded-full blur-3xl animate-float"
+      ></div>
+      <div
+        class="absolute bottom-32 left-10 w-96 h-96 bg-warm-400/5 rounded-full blur-3xl animate-float"
+        style="animation-delay: 3s"
+      ></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
+        <div class="max-w-3xl">
+          <div class="animate-fade-up">
+            <span
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-light text-coffee-400 text-xs font-semibold tracking-widest uppercase mb-8"
+            >
+              <span
+                class="w-2 h-2 bg-coffee-400 rounded-full animate-pulse"
+              ></span>
+              2018 оноос хойш
+            </span>
+          </div>
+          <h1
+            class="hero-title font-display text-6xl md:text-8xl font-bold leading-[0.9] tracking-tight mb-8 animate-fade-up delay-200"
+          >
+            <span class="text-cream">Бүхэл</span><br />
+            <span class="text-cream">дэлхийн</span><br />
+            <span
+              class="bg-gradient-to-r from-coffee-300 via-warm-400 to-coffee-400 bg-clip-text text-transparent"
+              >амт</span
+            >
+            <span class="text-cream/40 font-light italic"> нэг</span><br />
+            <span class="text-cream/40 font-light italic">инээмсэглэл</span>
+            <span class="text-coffee-400"> дотор</span>
+          </h1>
+          <p
+            class="text-cream/50 text-lg md:text-xl font-light leading-relaxed max-w-lg mb-10 animate-fade-up delay-400"
+          >
+            Бид сайн кофе биш, сэтгэл ханамжтай цаг өгдөг. Тусгай сонгосон бүрэн
+            боловсруулсан кофеноо та бүхэнд санал болгож байна.
+          </p>
+          <div class="flex flex-wrap gap-4 animate-fade-up delay-500">
+            <a href="#menu" class="btn-primary flex items-center gap-2">
+              <span>Цэс үзэх</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#about" class="btn-outline flex items-center gap-2">
+              <span>Манай тухай</span>
+            </a>
+          </div>
+          <div class="flex gap-12 mt-16 animate-fade-up delay-700">
+            <div>
+              <div
+                class="font-display text-4xl font-bold text-coffee-400 counter-value"
+                data-target="6"
+              >
+                0
+              </div>
+              <div class="text-cream/30 text-xs tracking-widest uppercase mt-1">
+                Жил туршлага
+              </div>
+            </div>
+            <div>
+              <div
+                class="font-display text-4xl font-bold text-coffee-400 counter-value"
+                data-target="50"
+              >
+                0
+              </div>
+              <div class="text-cream/30 text-xs tracking-widest uppercase mt-1">
+                Кофе төрөл
+              </div>
+            </div>
+            <div>
+              <div
+                class="font-display text-4xl font-bold text-coffee-400 counter-value"
+                data-target="12000"
+              >
+                0
+              </div>
+              <div class="text-cream/30 text-xs tracking-widest uppercase mt-1">
+                Зочин сарын
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-up delay-800"
+      >
+        <span class="text-cream/20 text-[10px] tracking-[0.3em] uppercase"
+          >Scroll</span
+        >
+        <div
+          class="w-[1px] h-8 bg-gradient-to-b from-coffee-400/50 to-transparent"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div
+      class="py-6 border-y border-coffee-400/10 overflow-hidden bg-coffee-950/50"
+    >
+      <div class="animate-marquee whitespace-nowrap flex items-center gap-8">
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >ESPRESSO</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >CAPPUCCINO</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >LATTE</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >AMERICANO</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >MOCHA</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >COLD BREW</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >AFFOGATO</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >ESPRESSO</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >CAPPUCCINO</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >LATTE</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >AMERICANO</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >MOCHA</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >COLD BREW</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+        <span class="text-cream/15 font-display text-xl tracking-wider"
+          >AFFOGATO</span
+        >
+        <span class="text-coffee-400/30">◆</span>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 relative">
+      <div
+        class="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-coffee-400/3 to-transparent"
+      ></div>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div class="relative reveal">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/5]">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80"
+                alt="Barista pouring latte art"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-coffee-950/60 via-transparent to-transparent"
+              ></div>
+            </div>
+            <div
+              class="absolute -bottom-6 -right-6 glass rounded-2xl p-6 max-w-[220px] animate-float"
+            >
+              <div class="flex items-center gap-3 mb-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-gradient-to-br from-warm-400 to-coffee-500 flex items-center justify-center"
+                >
+                  <i data-lucide="award" class="w-5 h-5 text-coffee-950"></i>
+                </div>
+                <div>
+                  <div class="text-cream font-semibold text-sm">
+                    Чанарын баталгаа
+                  </div>
+                  <div class="text-cream/40 text-xs">100% органик</div>
+                </div>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 95%"></div>
+              </div>
+            </div>
+            <div
+              class="absolute -top-8 -left-8 w-32 h-32 border border-coffee-400/15 rounded-full animate-spin-slow"
+            ></div>
+          </div>
+          <div class="reveal" style="transition-delay: 0.2s">
+            <span
+              class="text-coffee-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4 block"
+              >Манай тухай</span
+            >
+            <div class="section-divider mb-6"></div>
+            <h2
+              class="font-display text-4xl md:text-5xl font-bold text-cream leading-tight mb-6"
+            >
+              Нэг хүүхнээс <br />
+              <span class="text-coffee-400 italic font-normal">эхлэсэн</span>
+              аялал
+            </h2>
+            <p class="text-cream/50 text-lg font-light leading-relaxed mb-8">
+              2018 онд бид зөвхөн нэг жижиг кофейн нэгтгэлээр эхэлсэн. Coffee-г
+              уух гэхээс илүү туршлага болгохыг хүссэн. Бидний бариста нар тус
+              бүртээ 3+ жилийн туршлагатай бөгөөд дэлхийн өрсөлдөөнд оролцож
+              байсан.
+            </p>
+            <p class="text-cream/40 text-base font-light leading-relaxed mb-10">
+              Бидний кофе бүр Ethiopia, Colombia, Brazil зэрэг улсуудын шилдэг
+              тариалангуудаас ирдэг. Тусгай зуушны цомогтойгоо хослуулсан манай
+              цэс танд өвөрмөц амтлалыг санал болгоно.
+            </p>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-coffee-400/10 flex items-center justify-center flex-shrink-0 mt-1"
+                >
+                  <i data-lucide="bean" class="w-5 h-5 text-coffee-400"></i>
+                </div>
+                <div>
+                  <div class="text-cream text-sm font-semibold mb-1">
+                    Organic beans
+                  </div>
+                  <div class="text-cream/35 text-xs leading-relaxed">
+                    100% байгалийн кофе
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-coffee-400/10 flex items-center justify-center flex-shrink-0 mt-1"
+                >
+                  <i data-lucide="flame" class="w-5 h-5 text-coffee-400"></i>
+                </div>
+                <div>
+                  <div class="text-cream text-sm font-semibold mb-1">
+                    Fresh roast
+                  </div>
+                  <div class="text-cream/35 text-xs leading-relaxed">
+                    Өдөрт шинээр шарах
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-coffee-400/10 flex items-center justify-center flex-shrink-0 mt-1"
+                >
+                  <i data-lucide="heart" class="w-5 h-5 text-coffee-400"></i>
+                </div>
+                <div>
+                  <div class="text-cream text-sm font-semibold mb-1">
+                    Хайртай хийсэн
+                  </div>
+                  <div class="text-cream/35 text-xs leading-relaxed">
+                    Бариста ур чадвар
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-coffee-400/10 flex items-center justify-center flex-shrink-0 mt-1"
+                >
+                  <i data-lucide="leaf" class="w-5 h-5 text-coffee-400"></i>
+                </div>
+                <div>
+                  <div class="text-cream text-sm font-semibold mb-1">
+                    Eco friendly
+                  </div>
+                  <div class="text-cream/35 text-xs leading-relaxed">
+                    Байгальд ээлтэй
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-32 relative">
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-transparent via-coffee-400/3 to-transparent"
+      ></div>
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 reveal">
+          <span
+            class="text-coffee-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4 block"
+            >Манай цэс</span
+          >
+          <div class="section-divider mx-auto mb-6"></div>
+          <h2 class="font-display text-4xl md:text-6xl font-bold text-cream">
+            Танд зориулсан
+            <span class="text-coffee-400 italic font-normal">сонголт</span>
+          </h2>
+        </div>
+        <div
+          class="flex flex-wrap justify-center gap-3 mb-14 reveal"
+          style="transition-delay: 0.1s"
+        >
+          <button class="filter-btn active" data-filter="all">Бүгд</button>
+          <button class="filter-btn" data-filter="hot">Халуун</button>
+          <button class="filter-btn" data-filter="cold">Хүйтэн</button>
+          <button class="filter-btn" data-filter="food">Зууш</button>
+          <button class="filter-btn" data-filter="special">Тусгай</button>
+        </div>
+        <div
+          id="menuGrid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-32 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20 reveal">
+          <span
+            class="text-coffee-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4 block"
+            >Процесс</span
+          >
+          <div class="section-divider mx-auto mb-6"></div>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-cream">
+            Бобноос
+            <span class="text-coffee-400 italic font-normal">аялал</span>
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-4 gap-8">
+          <div class="text-center reveal" style="transition-delay: 0.1s">
+            <div class="relative inline-block mb-6">
+              <div
+                class="w-20 h-20 rounded-2xl bg-gradient-to-br from-coffee-400/20 to-coffee-600/10 flex items-center justify-center"
+              >
+                <i data-lucide="mountain" class="w-8 h-8 text-coffee-400"></i>
+              </div>
+              <div
+                class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-coffee-400 text-coffee-950 text-xs font-bold flex items-center justify-center"
+              >
+                1
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-cream mb-2">
+              Тариалан
+            </h3>
+            <p class="text-cream/35 text-sm leading-relaxed">
+              Этиоп, Колумб, Бразилын шилдэг тариалангийн газраас
+            </p>
+          </div>
+          <div class="text-center reveal" style="transition-delay: 0.2s">
+            <div class="relative inline-block mb-6">
+              <div
+                class="w-20 h-20 rounded-2xl bg-gradient-to-br from-coffee-400/20 to-coffee-600/10 flex items-center justify-center"
+              >
+                <i data-lucide="flame" class="w-8 h-8 text-coffee-400"></i>
+              </div>
+              <div
+                class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-coffee-400 text-coffee-950 text-xs font-bold flex items-center justify-center"
+              >
+                2
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-cream mb-2">
+              Шарах
+            </h3>
+            <p class="text-cream/35 text-sm leading-relaxed">
+              Мэргэжлийн roaster-уудын гарт тусгайлашуулан шарах
+            </p>
+          </div>
+          <div class="text-center reveal" style="transition-delay: 0.3s">
+            <div class="relative inline-block mb-6">
+              <div
+                class="w-20 h-20 rounded-2xl bg-gradient-to-br from-coffee-400/20 to-coffee-600/10 flex items-center justify-center"
+              >
+                <i data-lucide="droplets" class="w-8 h-8 text-coffee-400"></i>
+              </div>
+              <div
+                class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-coffee-400 text-coffee-950 text-xs font-bold flex items-center justify-center"
+              >
+                3
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-cream mb-2">
+              Хийх
+            </h3>
+            <p class="text-cream/35 text-sm leading-relaxed">
+              Turkish, V60, Espresso зэрэг олон аргаар боловсруулах
+            </p>
+          </div>
+          <div class="text-center reveal" style="transition-delay: 0.4s">
+            <div class="relative inline-block mb-6">
+              <div
+                class="w-20 h-20 rounded-2xl bg-gradient-to-br from-coffee-400/20 to-coffee-600/10 flex items-center justify-center"
+              >
+                <i data-lucide="cup-soda" class="w-8 h-8 text-coffee-400"></i>
+              </div>
+              <div
+                class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-coffee-400 text-coffee-950 text-xs font-bold flex items-center justify-center"
+              >
+                4
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-cream mb-2">
+              Уух
+            </h3>
+            <p class="text-cream/35 text-sm leading-relaxed">
+              Танд хүргэх болно. Амаар нь мэдрээрэй
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-32 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <span
+            class="text-coffee-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4 block"
+            >Галерей</span
+          >
+          <div class="section-divider mx-auto mb-6"></div>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-cream">
+            Моментууд
+            <span class="text-coffee-400 italic font-normal">& санах</span>
+          </h2>
+        </div>
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal"
+          style="transition-delay: 0.1s"
+        >
+          <div class="gallery-item aspect-square row-span-2">
+            <img
+              src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=80"
+              alt="Latte Art"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="gallery-item aspect-square">
+            <img
+              src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80"
+              alt="Coffee Beans"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="gallery-item aspect-square">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"
+              alt="Coffee Shop Interior"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="gallery-item aspect-square row-span-2">
+            <img
+              src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80"
+              alt="Barista at Work"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="gallery-item aspect-square">
+            <img
+              src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=600&q=80"
+              alt="Pastry"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="gallery-item aspect-square">
+            <img
+              src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&q=80"
+              alt="Iced Coffee"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-32 relative">
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-transparent via-coffee-400/3 to-transparent"
+      ></div>
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 reveal">
+          <span
+            class="text-coffee-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4 block"
+            >Сэтгэгдэл</span
+          >
+          <div class="section-divider mx-auto mb-6"></div>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-cream">
+            Зочдын
+            <span class="text-coffee-400 italic font-normal">сэтгэгдэл</span>
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="testimonial-card glass-light rounded-2xl p-8 reveal"
+            style="transition-delay: 0.1s"
+          >
+            <div class="flex items-center gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+            </div>
+            <p class="text-cream/60 text-sm leading-relaxed mb-6 italic">
+              "Nadaa Coffee нь Улаанбаатарын хамгийн сайн кофе газар. Latte-нь
+              тийм гоё, бас нөхцөл нь маш номхон. Үргэлж ирдэг."
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-br from-coffee-400 to-warm-400 flex items-center justify-center text-coffee-950 font-bold text-sm"
+              >
+                Б
+              </div>
+              <div>
+                <div class="text-cream text-sm font-semibold">Бат-Эрдэнэ</div>
+                <div class="text-cream/30 text-xs">Үйлчлүүлэгч 2 жил</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="testimonial-card glass-light rounded-2xl p-8 reveal"
+            style="transition-delay: 0.2s"
+          >
+            <div class="flex items-center gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+            </div>
+            <p class="text-cream/60 text-sm leading-relaxed mb-6 italic">
+              "Хүйтэн цагт Cold Brew нь хамгийн сайн. Ажилдаа байхдаа захиалж
+              авдаг. Хүргэлт нь ч хурдан!"
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-br from-warm-300 to-coffee-500 flex items-center justify-center text-coffee-950 font-bold text-sm"
+              >
+                А
+              </div>
+              <div>
+                <div class="text-cream text-sm font-semibold">Анужин</div>
+                <div class="text-cream/30 text-xs">Үйлчлүүлэгч 1 жил</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="testimonial-card glass-light rounded-2xl p-8 reveal"
+            style="transition-delay: 0.3s"
+          >
+            <div class="flex items-center gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-warm-400 fill-warm-400"
+              ></i>
+              <i data-lucide="star" class="w-4 h-4 text-cream/20"></i>
+            </div>
+            <p class="text-cream/60 text-sm leading-relaxed mb-6 italic">
+              "Flat White бол миний дуртай. Энд ирэхэд бүх зүйл тийм ардчилсан.
+              Wi-Fi нь ч хурдан, ажил хийхэд дөхөм."
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-br from-coffee-300 to-warm-500 flex items-center justify-center text-coffee-950 font-bold text-sm"
+              >
+                Т
+              </div>
+              <div>
+                <div class="text-cream text-sm font-semibold">Төрболд</div>
+                <div class="text-cream/30 text-xs">Үйлчлүүлэгч 6 сар</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-32 relative overflow-hidden">
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1920&q=80"
+          alt="Coffee table"
+          class="w-full h-full object-cover opacity-20"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-coffee-950 via-coffee-950/90 to-coffee-950/70"
+        ></div>
+      </div>
+      <div class="max-w-3xl mx-auto px-6 text-center relative z-10 reveal">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-light text-coffee-400 text-xs font-semibold tracking-widest uppercase mb-8"
+        >
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          Мэдэгдэл авах
+        </div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-cream mb-4">
+          Шинэ зүйлс
+          <span class="text-coffee-400 italic font-normal">мэдэгдэл</span>
+        </h2>
+        <p class="text-cream/40 text-lg font-light mb-10">
+          Шинэ цэс, хямдрал, арга хэмжээний мэдэгдлийг имэйлээр авах бол
+          бүртгүүлнэ үү.
+        </p>
+        <form
+          id="newsletterForm"
+          class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto"
+        >
+          <input
+            type="email"
+            placeholder="И-мэйл хаяг"
+            class="input-field flex-1"
+            required
+          />
+          <button
+            type="submit"
+            class="btn-primary whitespace-nowrap flex items-center justify-center gap-2"
+          >
+            <span>Бүртгүүлэх</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+        <p id="newsletterMsg" class="text-sm mt-4 hidden"></p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16">
+          <div class="reveal">
+            <span
+              class="text-coffee-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4 block"
+              >Холбоо барих</span
+            >
+            <div class="section-divider mb-6"></div>
+            <h2
+              class="font-display text-4xl md:text-5xl font-bold text-cream mb-8"
+            >
+              Ирж
+              <span class="text-coffee-400 italic font-normal">уулзацгаая</span>
+            </h2>
+            <p class="text-cream/40 text-lg font-light leading-relaxed mb-10">
+              Бидний кофены газарт тавтай морилно уу. Эсвэл доорх мэдээллээр
+              холбогдож болно.
+            </p>
+            <div class="space-y-6">
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-coffee-400/10 flex items-center justify-center flex-shrink-0"
+                >
+                  <i data-lucide="map-pin" class="w-5 h-5 text-coffee-400"></i>
+                </div>
+                <div>
+                  <div class="text-cream text-sm font-semibold mb-1">Хаяг</div>
+                  <div class="text-cream/40 text-sm">
+                    Улаанбаатар, Сүхбаатар дүүрэг, 1-р хороо, Жаргалтын гудамж
+                    12
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-coffee-400/10 flex items-center justify-center flex-shrink-0"
+                >
+                  <i data-lucide="clock" class="w-5 h-5 text-coffee-400"></i>
+                </div>
+                <div>
+                  <div class="text-cream text-sm font-semibold mb-1">
+                    Нээлтийн цаг
+                  </div>
+                  <div class="text-cream/40 text-sm">
+                    Даваа - Баасан: 07:30 - 22:00
+                  </div>
+                  <div class="text-cream/40 text-sm">
+                    Ням - Бямба: 08:30 - 23:00
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-coffee-400/10 flex items-center justify-center flex-shrink-0"
+                >
+                  <i data-lucide="phone" class="w-5 h-5 text-coffee-400"></i>
+                </div>
+                <div>
+                  <div class="text-cream text-sm font-semibold mb-1">Утас</div>
+                  <div class="text-cream/40 text-sm">+976 7700-1234</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-coffee-400/10 flex items-center justify-center flex-shrink-0"
+                >
+                  <i
+                    data-lucide="instagram"
+                    class="w-5 h-5 text-coffee-400"
+                  ></i>
+                </div>
+                <div>
+                  <div class="text-cream text-sm font-semibold mb-1">
+                    Сошиал
+                  </div>
+                  <div class="text-cream/40 text-sm">@nadaa.coffee</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal" style="transition-delay: 0.2s">
+            <form
+              id="contactForm"
+              class="glass-light rounded-2xl p-8 space-y-5"
+            >
+              <div>
+                <label
+                  class="text-cream/60 text-xs font-semibold tracking-wider uppercase mb-2 block"
+                  >Нэр</label
+                >
+                <input
+                  type="text"
+                  class="input-field"
+                  placeholder="Таны нэр"
+                  required
+                />
+              </div>
+              <div>
+                <label
+                  class="text-cream/60 text-xs font-semibold tracking-wider uppercase mb-2 block"
+                  >И-мэйл</label
+                >
+                <input
+                  type="email"
+                  class="input-field"
+                  placeholder="email@example.com"
+                  required
+                />
+              </div>
+              <div>
+                <label
+                  class="text-cream/60 text-xs font-semibold tracking-wider uppercase mb-2 block"
+                  >Утас</label
+                >
+                <input type="tel" class="input-field" placeholder="+976 ..." />
+              </div>
+              <div>
+                <label
+                  class="text-cream/60 text-xs font-semibold tracking-wider uppercase mb-2 block"
+                  >Мессеж</label
+                >
+                <textarea
+                  class="input-field"
+                  rows="4"
+                  placeholder="Таны мессеж..."
+                  required
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn-primary w-full flex items-center justify-center gap-2"
+              >
+                <span>Илгээх</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+              <p id="contactMsg" class="text-sm text-center hidden"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-coffee-400/10 py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-12 mb-12">
+          <div class="md:col-span-1">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-br from-coffee-400 to-coffee-600 flex items-center justify-center"
+              >
+                <i data-lucide="coffee" class="w-5 h-5 text-coffee-50"></i>
+              </div>
+              <div>
+                <span class="font-display text-lg font-bold text-cream"
+                  >Nadaa</span
+                >
+                <span
+                  class="font-display text-lg font-light text-coffee-400 ml-1"
+                  >Coffee</span
+                >
+              </div>
+            </div>
+            <p class="text-cream/30 text-sm leading-relaxed mb-6">
+              Бүхэл дэлхийн амт нэг инээмсэглэл дотор.
+            </p>
+            <div class="flex items-center gap-3">
+              <a
+                href="#"
+                class="w-9 h-9 rounded-full bg-coffee-400/10 flex items-center justify-center hover:bg-coffee-400/20 transition-colors"
+              >
+                <i data-lucide="instagram" class="w-4 h-4 text-cream/60"></i>
+              </a>
+              <a
+                href="#"
+                class="w-9 h-9 rounded-full bg-coffee-400/10 flex items-center justify-center hover:bg-coffee-400/20 transition-colors"
+              >
+                <i data-lucide="facebook" class="w-4 h-4 text-cream/60"></i>
+              </a>
+              <a
+                href="#"
+                class="w-9 h-9 rounded-full bg-coffee-400/10 flex items-center justify-center hover:bg-coffee-400/20 transition-colors"
+              >
+                <i data-lucide="twitter" class="w-4 h-4 text-cream/60"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4
+              class="text-cream text-sm font-semibold tracking-wider uppercase mb-4"
+            >
+              Цэс
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Халуун кофе</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Хүйтэн кофе</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Зууш</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Тусгай санал</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="text-cream text-sm font-semibold tracking-wider uppercase mb-4"
+            >
+              Компани
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Бидний тухай</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Бариста нар</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Ажлын байр</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Хамтрагчид</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="text-cream text-sm font-semibold tracking-wider uppercase mb-4"
+            >
+              Тусламж
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Хүргэлт</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Буцаалт</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Нууцлал</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-cream/30 text-sm hover:text-coffee-400 transition-colors"
+                  >Нийтлэл</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-coffee-400/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <p class="text-cream/20 text-xs">
+            © 2024 Nadaa Coffee. Бүх эрх хуулиар хамгаалагдсан.
+          </p>
+          <p class="text-cream/15 text-xs">❤️ Хайраар хийгдсэн</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast glass rounded-xl flex items-center gap-3">
+      <div
+        id="toastIcon"
+        class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+      ></div>
+      <span id="toastMsg" class="text-cream text-sm font-medium"></span>
+    </div>
+
+    <!-- Back to top -->
+    <button
+      id="backToTop"
+      class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-coffee-400 text-coffee-950 flex items-center justify-center shadow-lg shadow-coffee-400/20 z-50 opacity-0 translate-y-4 transition-all duration-300 hover:bg-coffee-300"
+      style="pointer-events: none"
+    >
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+      // ===== MENU DATA WITH REAL UNSPLASH IMAGES =====
+      const menuItems = [
+        {
+          id: 1,
+          name: "Espresso",
+          desc: "Хүчтэй, цэвэр кофеийн амт",
+          price: 6000,
+          category: "hot",
+          img: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=80",
+          badge: "Хит",
+        },
+        {
+          id: 2,
+          name: "Cappuccino",
+          desc: "Espresso + сүүний хөөс + какао",
+          price: 9000,
+          category: "hot",
+          img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80",
+          badge: null,
+        },
+        {
+          id: 3,
+          name: "Caramel Latte",
+          desc: "Карамельжуулсан латте",
+          price: 12000,
+          category: "hot",
+          img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80",
+          badge: "Шинэ",
+        },
+        {
+          id: 4,
+          name: "Flat White",
+          desc: "Нойтон сүүтэй espresso",
+          price: 10000,
+          category: "hot",
+          img: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=80",
+          badge: null,
+        },
+        {
+          id: 5,
+          name: "Mocha",
+          desc: "Шоколадтай кофе",
+          price: 13000,
+          category: "hot",
+          img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=600&q=80",
+          badge: null,
+        },
+        {
+          id: 6,
+          name: "Cold Brew",
+          desc: "12 цаг исгэсэн хүйтэн кофе",
+          price: 11000,
+          category: "cold",
+          img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80",
+          badge: "Хит",
+        },
+        {
+          id: 7,
+          name: "Iced Americano",
+          desc: "Хүйтэн американо",
+          price: 8000,
+          category: "cold",
+          img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&q=80",
+          badge: null,
+        },
+        {
+          id: 8,
+          name: "Iced Latte",
+          desc: "Хүйтэн латте",
+          price: 11000,
+          category: "cold",
+          img: "https://images.unsplash.com/photo-1514066558159-fc8c737ef259?w=600&q=80",
+          badge: null,
+        },
+        {
+          id: 9,
+          name: "Matcha Latte",
+          desc: "Япон matcha + сүү",
+          price: 13000,
+          category: "cold",
+          img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=600&q=80",
+          badge: "Шинэ",
+        },
+        {
+          id: 10,
+          name: "Croissant",
+          desc: "Франц арьсан бялуу",
+          price: 6500,
+          category: "food",
+          img: "https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=600&q=80",
+          badge: null,
+        },
+        {
+          id: 11,
+          name: "Cheesecake",
+          desc: "Нью-Йорк стилийн чизкэйк",
+          price: 9000,
+          category: "food",
+          img: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=600&q=80",
+          badge: "Хит",
+        },
+        {
+          id: 12,
+          name: "Tiramisu",
+          desc: "Итали десерт кофе агуулсан",
+          price: 11000,
+          category: "food",
+          img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80",
+          badge: null,
+        },
+        {
+          id: 13,
+          name: "Affogato",
+          desc: "Ваниль айскрим + espresso",
+          price: 14000,
+          category: "special",
+          img: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=600&q=80",
+          badge: "Тусгай",
+        },
+        {
+          id: 14,
+          name: "Nadaa Special",
+          desc: "Бидний тусгай жор",
+          price: 16000,
+          category: "special",
+          img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80",
+          badge: "Тусгай",
+        },
+        {
+          id: 15,
+          name: "Lavender Latte",
+          desc: "Лавандер амттай латте",
+          price: 14000,
+          category: "special",
+          img: "https://images.unsplash.com/photo-1557006021-b85faa2bc5e2?w=600&q=80",
+          badge: "Шинэ",
+        },
+      ];
+
+      let cart = [];
+
+      function renderMenu(filter = "all") {
+        const grid = document.getElementById("menuGrid");
+        const filtered =
+          filter === "all"
+            ? menuItems
+            : menuItems.filter((i) => i.category === filter);
+        grid.innerHTML = filtered
+          .map(
+            (item, idx) => `
+                <div class="menu-card glass-light rounded-2xl overflow-hidden reveal active" style="transition-delay: ${idx * 0.05}s;" data-category="${item.category}">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="${item.img}" alt="${item.name}" class="menu-img w-full h-full object-cover transition-transform duration-700" loading="lazy" />
+                        <div class="menu-overlay absolute inset-0 bg-coffee-950/40 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            <button onclick="addToCart(${item.id})" class="btn-primary text-sm py-3 px-6 flex items-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                Сагслах
+                            </button>
+                        </div>
+                        ${item.badge ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase ${item.badge === "Хит" ? "bg-coffee-400 text-coffee-950" : item.badge === "Шинэ" ? "bg-warm-400 text-coffee-950" : "bg-cream/90 text-coffee-900"}">${item.badge}</span>` : ""}
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <h3 class="font-display text-lg font-semibold text-cream">${item.name}</h3>
+                            <span class="text-coffee-400 font-display font-bold text-lg whitespace-nowrap">₮${item.price.toLocaleString()}</span>
+                        </div>
+                        <p class="text-cream/35 text-sm mb-4">${item.desc}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full py-2.5 rounded-xl border border-coffee-400/20 text-coffee-400 text-xs font-semibold tracking-wider uppercase hover:bg-coffee-400/10 transition-all flex items-center justify-center gap-2 md:hidden">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            Сагслах
+                        </button>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+        lucide.createIcons();
+      }
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderMenu(btn.dataset.filter);
+        });
+      });
+
+      function addToCart(id) {
+        const item = menuItems.find((i) => i.id === id);
+        const existing = cart.find((c) => c.id === id);
+        if (existing) {
+          existing.qty++;
+        } else {
+          cart.push({ ...item, qty: 1 });
+        }
+        updateCart();
+        showToast(`${item.name} сагсанд нэмэгдлээ`, "success");
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((c) => c.id !== id);
+        updateCart();
+      }
+
+      function changeQty(id, delta) {
+        const item = cart.find((c) => c.id === id);
+        if (item) {
+          item.qty += delta;
+          if (item.qty <= 0) {
+            removeFromCart(id);
+            return;
+          }
+        }
+        updateCart();
+      }
+
+      function updateCart() {
+        const badge = document.getElementById("cartBadge");
+        const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
+        const totalPrice = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+        badge.textContent = totalQty;
+        badge.classList.toggle("show", totalQty > 0);
+        const itemsEl = document.getElementById("cartItems");
+        const footerEl = document.getElementById("cartFooter");
+        const totalEl = document.getElementById("cartTotal");
+        if (cart.length === 0) {
+          itemsEl.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-center"><div class="w-20 h-20 rounded-full bg-coffee-400/10 flex items-center justify-center mb-4"><i data-lucide="shopping-bag" class="w-8 h-8 text-coffee-400/40"></i></div><p class="text-cream/40 text-sm">Хоосон байна</p><p class="text-cream/25 text-xs mt-1">Цэснээс сонгоно уу</p></div>`;
+          footerEl.classList.add("hidden");
+        } else {
+          itemsEl.innerHTML = cart
+            .map(
+              (item) => `
+                    <div class="flex gap-4 p-3 rounded-xl bg-coffee-400/5 border border-coffee-400/10">
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover flex-shrink-0" />
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-cream text-sm font-semibold truncate">${item.name}</h4>
+                                <button onclick="removeFromCart(${item.id})" class="text-cream/20 hover:text-red-400 transition-colors flex-shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+                            </div>
+                            <div class="text-coffee-400 text-sm font-medium mt-1">₮${item.price.toLocaleString()}</div>
+                            <div class="flex items-center gap-3 mt-2">
+                                <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-md bg-coffee-400/10 flex items-center justify-center text-cream/60 hover:bg-coffee-400/20 transition-colors text-xs">−</button>
+                                <span class="text-cream text-sm font-medium w-4 text-center">${item.qty}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-md bg-coffee-400/10 flex items-center justify-center text-cream/60 hover:bg-coffee-400/20 transition-colors text-xs">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `,
+            )
+            .join("");
+          footerEl.classList.remove("hidden");
+          totalEl.textContent = `₮${totalPrice.toLocaleString()}`;
+        }
+        lucide.createIcons();
+      }
+
+      const cartPanel = document.getElementById("cartPanel");
+      const cartOverlay = document.getElementById("cartOverlay");
+      document.getElementById("cartBtn").addEventListener("click", () => {
+        cartPanel.classList.add("open");
+        cartOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+      function closeCart() {
+        cartPanel.classList.remove("open");
+        cartOverlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("cartClose").addEventListener("click", closeCart);
+      cartOverlay.addEventListener("click", closeCart);
+
+      const mobileMenu = document.getElementById("mobileMenu");
+      document.getElementById("menuToggle").addEventListener("click", () => {
+        mobileMenu.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+      document.getElementById("menuClose").addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        document.body.style.overflow = "";
+      });
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          document.body.style.overflow = "";
+        });
+      });
+
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("nav-scrolled", window.scrollY > 80);
+        const btn = document.getElementById("backToTop");
+        if (window.scrollY > 600) {
+          btn.style.opacity = "1";
+          btn.style.transform = "translateY(0)";
+          btn.style.pointerEvents = "all";
+        } else {
+          btn.style.opacity = "0";
+          btn.style.transform = "translateY(16px)";
+          btn.style.pointerEvents = "none";
+        }
+        const pEls = document.querySelectorAll(".parallax-bg");
+        pEls.forEach((el) => {
+          el.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+        });
+      });
+      document.getElementById("backToTop").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("active");
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const target = parseInt(el.dataset.target);
+              let current = 0;
+              const increment = target / 60;
+              const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                  current = target;
+                  clearInterval(timer);
+                }
+                el.textContent = Math.floor(current).toLocaleString() + "+";
+              }, 25);
+              counterObserver.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      document
+        .querySelectorAll(".counter-value")
+        .forEach((el) => counterObserver.observe(el));
+
+      function showToast(msg, type = "success") {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toastMsg");
+        const toastIcon = document.getElementById("toastIcon");
+        toastMsg.textContent = msg;
+        if (type === "success") {
+          toastIcon.className =
+            "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-green-500/20";
+          toastIcon.innerHTML =
+            '<i data-lucide="check" class="w-4 h-4 text-green-400"></i>';
+        } else {
+          toastIcon.className =
+            "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-coffee-400/20";
+          toastIcon.innerHTML =
+            '<i data-lucide="info" class="w-4 h-4 text-coffee-400"></i>';
+        }
+        lucide.createIcons();
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      document
+        .getElementById("newsletterForm")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const msg = document.getElementById("newsletterMsg");
+          msg.textContent = "✓ Амжилттай бүртгэгдлээ!";
+          msg.className = "text-sm mt-4 text-green-400";
+          msg.classList.remove("hidden");
+          e.target.reset();
+          setTimeout(() => msg.classList.add("hidden"), 4000);
+        });
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("contactMsg");
+        msg.textContent = "✓ Мессеж амжилттай илгээгдлээ!";
+        msg.className = "text-sm text-center text-green-400";
+        msg.classList.remove("hidden");
+        e.target.reset();
+        setTimeout(() => msg.classList.add("hidden"), 4000);
+      });
+
+      renderMenu();
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
